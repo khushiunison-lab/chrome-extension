@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptCraft</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="pc-app" id="pc-app">
+    <header class="pc-header">
+      <img class="pc-logo" src="../../icons/icon32.png" width="28" height="28" alt="">
+      <div class="pc-brand">
+        <h1>PromptCraft</h1>
+        <p>Prompt Accuracy &amp; Improver</p>
+      </div>
+      <button type="button" class="pc-icon-btn" id="pc-help-toggle" aria-expanded="false" aria-controls="pc-help"
+        title="How PromptCraft works">?</button>
+    </header>
+
+    <section class="pc-help" id="pc-help" hidden>
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>Analyze Prompt</strong> first checks that your User Prompt is a valid prompt (it contains a task), then scores how clearly and completely it is written and shows what to improve. Only your prompt is evaluated, never an AI response.</li>
+        <li><strong>Improve Prompt</strong> rewrites only the User Prompt. Your System Prompt is used as background and is never changed.</li>
+        <li>Text in <mark class="pc-ph">[brackets]</mark> is information only you can provide. Replace it before using the prompt.</li>
+        <li>Shortcut: press Ctrl+Enter (Cmd+Enter on Mac) to analyze.</li>
+      </ul>
+      <p class="pc-privacy">Everything runs locally in your browser. Nothing is sent to any server or AI service.</p>
+    </section>
+
+    <form class="pc-inputs" id="pc-form" novalidate>
+      <div class="pc-field">
+        <div class="pc-field-head">
+          <label for="pc-user">User Prompt</label>
+          <span class="pc-count" id="pc-user-count" aria-live="polite">0 words</span>
+        </div>
+        <textarea id="pc-user" rows="5" spellcheck="false" aria-describedby="pc-user-error"
+          placeholder="Write or paste the prompt you want to check, for example: Explain machine learning."></textarea>
+        <p class="pc-error" id="pc-user-error" role="alert" hidden></p>
+      </div>
+
+      <details class="pc-field pc-system" id="pc-system-box">
+        <summary title="Optional instructions that set the AI's role or rules">System Prompt <span class="pc-optional">(optional)</span></summary>
+        <textarea id="pc-system" rows="3" spellcheck="false" aria-describedby="pc-system-error pc-system-help"
+          placeholder="For example: You are a patient tutor for class 6 students."></textarea>
+        <p class="pc-hint" id="pc-system-help">Used only as background when analyzing and improving. It is never edited or merged into the User Prompt.</p>
+        <p class="pc-error" id="pc-system-error" role="alert" hidden></p>
+      </details>
+
+      <div class="pc-actions">
+        <button type="submit" class="pc-btn pc-btn-secondary" id="pc-analyze" title="Score the User Prompt and list what to improve (Ctrl+Enter)">Analyze Prompt</button>
+        <button type="button" class="pc-btn pc-btn-primary" id="pc-improve" title="Rewrite the User Prompt to make it clearer and more complete">Improve Prompt</button>
+        <button type="button" class="pc-btn pc-btn-ghost" id="pc-reset" title="Clear both prompts and all results">Reset</button>
+      </div>
+    </form>
+
+    <p class="pc-empty" id="pc-empty">Write a prompt above, then choose <strong>Analyze Prompt</strong> or <strong>Improve Prompt</strong>.</p>
+
+    <section class="pc-results" id="pc-results" hidden aria-label="Results">
+      <p class="pc-stale" id="pc-stale" hidden>The prompt has changed since these results were produced. Run Analyze or Improve again to update them.</p>
+
+      <div class="pc-classification" id="pc-classification" aria-label="Prompt Classification" hidden>
+        <span class="pc-pill" id="pc-classification-label"></span>
+        <p class="pc-meta" id="pc-classification-note"></p>
+      </div>
+
+      <div class="pc-tabs" role="tablist" aria-label="Result views">
+        <button type="button" role="tab" class="pc-tab" id="pc-tab-analysis" aria-controls="pc-panel-analysis" aria-selected="true">Analysis</button>
+        <button type="button" role="tab" class="pc-tab" id="pc-tab-improved" aria-controls="pc-panel-improved" aria-selected="false" disabled
+          title="Run Improve Prompt to see the improved version">Improved Prompt</button>
+      </div>
+
+      <div class="pc-panel" role="tabpanel" id="pc-panel-analysis" aria-labelledby="pc-tab-analysis">
+        <div class="pc-validity" id="pc-validity" aria-label="Prompt Validity">
+          <div class="pc-validity-head">
+            <span class="pc-kicker">Prompt Validity</span>
+            <span class="pc-pill" id="pc-validity-status"></span>
+          </div>
+          <p class="pc-validity-reason" id="pc-validity-reason"></p>
+          <div id="pc-validity-issues-wrap" hidden>
+            <p class="pc-validity-sub">Detected issues</p>
+            <ul class="pc-list pc-list-bad pc-validity-list" id="pc-validity-issues"></ul>
+          </div>
+          <div id="pc-validity-suggestions-wrap" hidden>
+            <p class="pc-validity-sub">How to fix it</p>
+            <ul class="pc-list pc-list-warn pc-validity-list" id="pc-validity-suggestions"></ul>
+          </div>
+        </div>
+
+        <div class="pc-score-card" id="pc-score-card">
+          <div class="pc-gauge" id="pc-gauge" role="img" aria-label="Prompt Accuracy Score">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="pc-gauge-track" cx="60" cy="60" r="52"></circle>
+              <circle class="pc-gauge-value" id="pc-gauge-value" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="pc-gauge-text"><span id="pc-score">0</span><small>/100</small></div>
+          </div>
+          <div class="pc-score-info">
+            <p class="pc-kicker">Prompt Accuracy Score</p>
+            <p class="pc-band" id="pc-band">–</p>
+            <p class="pc-meta" id="pc-meta"></p>
+          </div>
+        </div>
+        <p class="pc-stale" id="pc-lang-note" hidden></p>
+        <p class="pc-explanation" id="pc-explanation"></p>
+
+        <h2 class="pc-section-title">Analysis dimensions <span class="pc-sub" id="pc-dim-summary"></span></h2>
+        <div class="pc-dimensions" id="pc-dimensions"></div>
+
+        <div class="pc-columns">
+          <div>
+            <h2 class="pc-section-title">Strengths</h2>
+            <ul class="pc-list pc-list-good" id="pc-strengths"></ul>
+          </div>
+          <div>
+            <h2 class="pc-section-title">Weaknesses</h2>
+            <ul class="pc-list pc-list-bad" id="pc-weaknesses"></ul>
+          </div>
+        </div>
+
+        <h2 class="pc-section-title">Suggestions</h2>
+        <ol class="pc-suggestions" id="pc-suggestions"></ol>
+        <p class="pc-disclaimer" id="pc-disclaimer"></p>
+      </div>
+
+      <div class="pc-panel" role="tabpanel" id="pc-panel-improved" aria-labelledby="pc-tab-improved" hidden>
+        <div class="pc-banner" id="pc-improve-banner">
+          <p class="pc-banner-title" id="pc-improve-title"></p>
+          <p class="pc-banner-text" id="pc-improve-message"></p>
+        </div>
+        <p class="pc-delta" id="pc-delta"></p>
+
+        <div class="pc-compare">
+          <details class="pc-box pc-box-original" id="pc-original-box">
+            <summary>Original prompt</summary>
+            <pre class="pc-prompt" id="pc-original"></pre>
+          </details>
+          <div class="pc-box pc-box-improved">
+            <div class="pc-box-head">
+              <span>Improved prompt</span>
+              <span class="pc-tag" id="pc-improved-tag"></span>
+            </div>
+            <pre class="pc-prompt" id="pc-improved" tabindex="0" aria-label="Improved prompt"></pre>
+          </div>
+        </div>
+
+        <div class="pc-actions pc-actions-out">
+          <button type="button" class="pc-btn pc-btn-primary" id="pc-copy" title="Copy the improved prompt to the clipboard">Copy Improved Prompt</button>
+          <button type="button" class="pc-btn pc-btn-secondary" id="pc-use" title="Replace the User Prompt with the improved prompt. The System Prompt is not changed.">Use as User Prompt</button>
+        </div>
+
+        <div id="pc-missing-wrap" hidden>
+          <h2 class="pc-section-title">Still needed from you</h2>
+          <ul class="pc-list pc-list-warn" id="pc-missing"></ul>
+        </div>
+        <div id="pc-changes-wrap" hidden>
+          <h2 class="pc-section-title">What changed</h2>
+          <ul class="pc-list" id="pc-changes"></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="pc-toast" id="pc-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <!-- engine:start (must match src/engine-files.json; checked by scripts/validate.py) -->
+  <script src="../core/namespace.js"></script>
+  <script src="../core/text-utils.js"></script>
+  <script src="../core/language.js"></script>
+  <script src="../rules/lexicon.js"></script>
+  <script src="../rules/features.js"></script>
+  <script src="../category-detection/categories.js"></script>
+  <script src="../category-detection/category-lexicon.js"></script>
+  <script src="../category-detection/detector.js"></script>
+  <script src="../rules/rule-engine.js"></script>
+  <script src="../rules/context.js"></script>
+  <script src="../rules/helpers.js"></script>
+  <script src="../rules/consistency.js"></script>
+  <script src="../rules/open-request.js"></script>
+  <script src="../rules/universal-rules.js"></script>
+  <script src="../rules/category/coding.js"></script>
+  <script src="../rules/category/education.js"></script>
+  <script src="../rules/category/writing.js"></script>
+  <script src="../rules/category/email.js"></script>
+  <script src="../rules/category/translation.js"></script>
+  <script src="../rules/category/summarization.js"></script>
+  <script src="../rules/category/research.js"></script>
+  <script src="../rules/category/data-analysis.js"></script>
+  <script src="../rules/category/business.js"></script>
+  <script src="../rules/category/creative-writing.js"></script>
+  <script src="../rules/category/mathematics.js"></script>
+  <script src="../rules/category/technical-documentation.js"></script>
+  <script src="../rules/category/planning.js"></script>
+  <script src="../rules/category/image-generation.js"></script>
+  <script src="../rules/category/general-question.js"></script>
+  <script src="../rules/registry.js"></script>
+  <script src="../analyzer/dimensions.js"></script>
+  <script src="../analyzer/analyzer.js"></script>
+  <script src="../scoring/config.js"></script>
+  <script src="../scoring/scorer.js"></script>
+  <script src="../improvement/language-pack.js"></script>
+  <script src="../improvement/protect.js"></script>
+  <script src="../improvement/kit.js"></script>
+  <script src="../improvement/paragraph.js"></script>
+  <script src="../improvement/strategies/debugging.js"></script>
+  <script src="../improvement/strategies/coding.js"></script>
+  <script src="../improvement/strategies/education.js"></script>
+  <script src="../improvement/strategies/general-question.js"></script>
+  <script src="../improvement/strategies/writing.js"></script>
+  <script src="../improvement/strategies/creative-writing.js"></script>
+  <script src="../improvement/strategies/email.js"></script>
+  <script src="../improvement/strategies/translation.js"></script>
+  <script src="../improvement/strategies/summarization.js"></script>
+  <script src="../improvement/strategies/research.js"></script>
+  <script src="../improvement/strategies/data-analysis.js"></script>
+  <script src="../improvement/strategies/business.js"></script>
+  <script src="../improvement/strategies/mathematics.js"></script>
+  <script src="../improvement/strategies/technical-documentation.js"></script>
+  <script src="../improvement/strategies/planning.js"></script>
+  <script src="../improvement/strategies/image-generation.js"></script>
+  <script src="../improvement/strategies/vague-request.js"></script>
+  <script src="../improvement/strategies/other.js"></script>
+  <script src="../improvement/strategies.js"></script>
+  <script src="../improvement/refiner.js"></script>
+  <script src="../improvement/corrections.js"></script>
+  <script src="../improvement/word-list.js"></script>
+  <script src="../improvement/corrector.js"></script>
+  <script src="../improvement/intent.js"></script>
+  <script src="../improvement/improver.js"></script>
+  <script src="../validity/validity.js"></script>
+  <script src="../validity/system-prompt.js"></script>
+  <script src="../validity/ai-style.js"></script>
+  <!-- engine:end -->
+  <script src="view-model.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

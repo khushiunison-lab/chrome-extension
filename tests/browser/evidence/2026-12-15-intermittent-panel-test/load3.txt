@@ -1,0 +1,64 @@
+   ... content script loads on chatgpt.com, isolated from the page, and shows nothing for an empty composer
+   ... typing a prompt shows the score and band beside the composer, without touching the composer
+   ... the score updates as typing continues
+   ... deleting words updates the score
+   ... clearing the composer hides the score
+   ... updates are debounced: a burst of keystrokes is scored once, after typing pauses
+   ... a detailed prompt shows the same score and band as direct analyzer and scorer calls
+   ... for English, Hindi, Gujarati and coding prompts the indicator equals the engine
+   ... a prompt over 20,000 characters shows "too long" instead of a score, without errors
+   ... sending with Enter and with the send button is unaffected, and the score hides after sending
+   ... the indicator is outside the app, cannot be read by the page, and only the score itself is clickable
+   ... navigating between conversations (links and Back) re-binds to the new composer, one indicator only
+   ... a second copy of the script never produces a second indicator
+   ... the score sits just above the composer's top-right corner at 1280, 800 and 400 px wide
+   ... the logged-out composer (textarea name="prompt") works the same way
+   ... the indicator text is English only (number and band label), with no prompt or internal text
+   ... clicking the live score opens the results panel in the page for the message box text, changing nothing
+   ... for 7 prompts the panel shows exactly what the popup shows: score, band, 12 dimensions, strengths, weaknesses, suggestions, improvement
+   ... the panel shows Prompt Validity separately from the Accuracy Score, and no improved prompt for invalid input
+   ... the panel shows exactly three classifications, above both tabs
+   ... the classification stays that of the original prompt after Use Improved Prompt
+   ... the Improved Prompt view equals the Improver, with [placeholders] highlighted and "Still needed from you"
+   ... Copy Improved Prompt copies exactly the improved prompt
+   ... Use Improved Prompt replaces only the message box text, without sending it
+   ... closing (button or Escape) and reopening the panel works and leaves the message box alone
+   ... when the message box changes, the panel says so and Refresh updates the results
+   ... ChatGPT keeps working: sending and navigation are unaffected after using the panel
+   ... with the logged-out textarea composer, Use Improved Prompt also works; the panel fits a 400 px window
+-- live score on a mock ChatGPT page (/Users/khushipatel/Desktop/promptcraft/dist/promptcraft-1.0.0) --
+  ✓ content script loads on chatgpt.com, isolated from the page, and shows nothing for an empty composer
+  ✓ typing a prompt shows the score and band beside the composer, without touching the composer
+  ✓ the score updates as typing continues
+  ✓ deleting words updates the score
+  ✓ clearing the composer hides the score
+  ✓ updates are debounced: a burst of keystrokes is scored once, after typing pauses
+  ✓ a detailed prompt shows the same score and band as direct analyzer and scorer calls
+  ✓ for English, Hindi, Gujarati and coding prompts the indicator equals the engine
+  ✓ a prompt over 20,000 characters shows "too long" instead of a score, without errors
+  ✓ sending with Enter and with the send button is unaffected, and the score hides after sending
+  ✓ the indicator is outside the app, cannot be read by the page, and only the score itself is clickable
+  ✓ navigating between conversations (links and Back) re-binds to the new composer, one indicator only
+  ✓ a second copy of the script never produces a second indicator
+  ✓ the score sits just above the composer's top-right corner at 1280, 800 and 400 px wide
+  ✓ the logged-out composer (textarea name="prompt") works the same way
+  ✓ the indicator text is English only (number and band label), with no prompt or internal text
+  ✓ clicking the live score opens the results panel in the page for the message box text, changing nothing
+  ✓ for 7 prompts the panel shows exactly what the popup shows: score, band, 12 dimensions, strengths, weaknesses, suggestions, improvement
+  ✓ the panel shows Prompt Validity separately from the Accuracy Score, and no improved prompt for invalid input
+  ✓ the panel shows exactly three classifications, above both tabs
+  ✓ the classification stays that of the original prompt after Use Improved Prompt
+  ✓ the Improved Prompt view equals the Improver, with [placeholders] highlighted and "Still needed from you"
+  ✓ Copy Improved Prompt copies exactly the improved prompt
+  ✗ Use Improved Prompt replaces only the message box text, without sending it
+      "panel notes that the message box changed"
+  ✓ closing (button or Escape) and reopening the panel works and leaves the message box alone
+  ✓ when the message box changes, the panel says so and Refresh updates the results
+  ✗ ChatGPT keeps working: sending and navigation are unaffected after using the panel
+      "score hidden after sending"
+  ✓ with the logged-out textarea composer, Use Improved Prompt also works; the panel fits a 400 px window
+  ✓ network: no request except the locally served fixture page (4 page loads served, 0 other requests)
+  ✓ no uncaught exceptions or console errors on the page
+  ✓ chrome://extensions reports no manifest errors, runtime errors or warnings (state ENABLED)
+
+31 browser tests, 29 passed, 2 failed

@@ -1,0 +1,235 @@
+   ... initial state: inputs and buttons present, no results yet
+   ... static interface text is English
+   ... Analyze with an empty prompt shows a validation message
+   ... Improve with a whitespace-only prompt shows a validation message
+   ... System Prompt alone is rejected with an explanation
+   ... validation message clears when the user types
+   ... an over-long prompt is rejected with a message
+   ... word count updates while typing
+   ... Analyze shows the scoring engine result: score, band, 12 dimensions, strengths, weaknesses, suggestions
+   ... Analyze does not modify the inputs
+   ... a dimension expands to show its explanation and issues
+   ... Cmd/Ctrl+Enter runs Analyze
+   ... results are marked out of date when the prompt changes
+   ... Improve shows the improvement engine output next to the original
+   ... original and improved prompts are visually distinct
+   ... tabs switch between Analysis and Improved Prompt (mouse and keyboard)
+   ... Copy Improved Prompt copies exactly the improved prompt
+   ... placeholders are highlighted and listed as still needed
+   ... Use as User Prompt replaces only the User Prompt
+   ... System Prompt is used as context but never copied or modified
+   ... an already good prompt is reported as such and left unchanged
+   ... a prompt without a task is explained as invalid, with no improved prompt
+   ... all interface text is English, also for Hindi, Gujarati and Hinglish prompts
+   ... the prompt language behaviour of the engine is unchanged
+   ... a prompt in an unsupported script shows an English reliability notice
+   ... prompt text is shown as text, never as HTML
+   ... help panel opens and closes
+   ... Reset clears both prompts and all results
+   ... every action button has an English tooltip
+   ... Analyze shows Prompt Validity (Valid / Invalid) separately from an unchanged Accuracy Score
+   ... Improve on an invalid prompt explains why and presents no invented improved prompt
+   ... Improve on a valid-but-weak prompt still produces an improved prompt
+   ... exactly three classifications, above both tabs, the same for Analyze and Improve
+   ... the page under test is Chrome's real toolbar popup
+   ... Manifest V3 loads as configured: no API permissions, website access to ChatGPT only (live score)
+   ... every script, stylesheet and image in the popup comes from the extension itself
+   ... the popup's security policy refuses any network request
+   ... the browser running these tests has no internet connection
+   ... the popup opens at its full 420px width and fits its content
+   ... the popup keeps its width and stays within Chrome's size limit in every state
+   ... long results scroll and every control stays reachable
+   ... on a small 800x600 screen the popup keeps its width and scrolls in a shorter window
+   ... a maximum-length worst-case prompt is handled in under 5 seconds
+   ... closing and reopening the popup works; it opens empty with the cursor in the User Prompt
+   ... Copy works with no clipboard permission in the manifest (Clipboard API)
+   ... Copy still works when the clipboard-write permission is denied
+   ... Copy falls back to execCommand when the Clipboard API is unavailable
+   ... when every copy method fails, a clear English message explains how to copy by hand
+   ... initial state: inputs and buttons present, no results yet
+   ... static interface text is English
+   ... Analyze with an empty prompt shows a validation message
+   ... Improve with a whitespace-only prompt shows a validation message
+   ... System Prompt alone is rejected with an explanation
+   ... validation message clears when the user types
+   ... an over-long prompt is rejected with a message
+   ... word count updates while typing
+   ... Analyze shows the scoring engine result: score, band, 12 dimensions, strengths, weaknesses, suggestions
+   ... Analyze does not modify the inputs
+   ... a dimension expands to show its explanation and issues
+   ... Cmd/Ctrl+Enter runs Analyze
+   ... results are marked out of date when the prompt changes
+   ... Improve shows the improvement engine output next to the original
+   ... original and improved prompts are visually distinct
+   ... tabs switch between Analysis and Improved Prompt (mouse and keyboard)
+   ... Copy Improved Prompt copies exactly the improved prompt
+   ... placeholders are highlighted and listed as still needed
+   ... Use as User Prompt replaces only the User Prompt
+   ... System Prompt is used as context but never copied or modified
+   ... an already good prompt is reported as such and left unchanged
+   ... a prompt without a task is explained as invalid, with no improved prompt
+   ... all interface text is English, also for Hindi, Gujarati and Hinglish prompts
+   ... the prompt language behaviour of the engine is unchanged
+   ... a prompt in an unsupported script shows an English reliability notice
+   ... prompt text is shown as text, never as HTML
+   ... help panel opens and closes
+   ... Reset clears both prompts and all results
+   ... layout fits without horizontal scrolling at 420, 360 and 320 px
+   ... every action button has an English tooltip
+   ... Analyze shows Prompt Validity (Valid / Invalid) separately from an unchanged Accuracy Score
+   ... Improve on an invalid prompt explains why and presents no invented improved prompt
+   ... Improve on a valid-but-weak prompt still produces an improved prompt
+   ... exactly three classifications, above both tabs, the same for Analyze and Improve
+   ... content script loads on chatgpt.com, isolated from the page, and shows nothing for an empty composer
+   ... typing a prompt shows the score and band beside the composer, without touching the composer
+   ... the score updates as typing continues
+   ... deleting words updates the score
+   ... clearing the composer hides the score
+   ... updates are debounced: a burst of keystrokes is scored once, after typing pauses
+   ... a detailed prompt shows the same score and band as direct analyzer and scorer calls
+   ... for English, Hindi, Gujarati and coding prompts the indicator equals the engine
+   ... a prompt over 20,000 characters shows "too long" instead of a score, without errors
+   ... sending with Enter and with the send button is unaffected, and the score hides after sending
+   ... the indicator is outside the app, cannot be read by the page, and only the score itself is clickable
+   ... navigating between conversations (links and Back) re-binds to the new composer, one indicator only
+   ... a second copy of the script never produces a second indicator
+   ... the score sits just above the composer's top-right corner at 1280, 800 and 400 px wide
+   ... the logged-out composer (textarea name="prompt") works the same way
+   ... the indicator text is English only (number and band label), with no prompt or internal text
+   ... clicking the live score opens the results panel in the page for the message box text, changing nothing
+   ... for 7 prompts the panel shows exactly what the popup shows: score, band, 12 dimensions, strengths, weaknesses, suggestions, improvement
+   ... the panel shows Prompt Validity separately from the Accuracy Score, and no improved prompt for invalid input
+   ... the panel shows exactly three classifications, above both tabs
+   ... the classification stays that of the original prompt after Use Improved Prompt
+   ... the Improved Prompt view equals the Improver, with [placeholders] highlighted and "Still needed from you"
+   ... Copy Improved Prompt copies exactly the improved prompt
+   ... Use Improved Prompt replaces only the message box text, without sending it
+   ... closing (button or Escape) and reopening the panel works and leaves the message box alone
+   ... when the message box changes, the panel says so and Refresh updates the results
+   ... ChatGPT keeps working: sending and navigation are unaffected after using the panel
+   ... with the logged-out textarea composer, Use Improved Prompt also works; the panel fits a 400 px window
+-- real toolbar popup (/Users/khushipatel/Desktop/promptcraft/dist/promptcraft-1.0.0) --
+  ✓ initial state: inputs and buttons present, no results yet
+  ✓ static interface text is English
+  ✓ Analyze with an empty prompt shows a validation message
+  ✓ Improve with a whitespace-only prompt shows a validation message
+  ✓ System Prompt alone is rejected with an explanation
+  ✓ validation message clears when the user types
+  ✓ an over-long prompt is rejected with a message
+  ✓ word count updates while typing
+  ✓ Analyze shows the scoring engine result: score, band, 12 dimensions, strengths, weaknesses, suggestions
+  ✓ Analyze does not modify the inputs
+  ✓ a dimension expands to show its explanation and issues
+  ✓ Cmd/Ctrl+Enter runs Analyze
+  ✓ results are marked out of date when the prompt changes
+  ✓ Improve shows the improvement engine output next to the original
+  ✓ original and improved prompts are visually distinct
+  ✓ tabs switch between Analysis and Improved Prompt (mouse and keyboard)
+  ✓ Copy Improved Prompt copies exactly the improved prompt
+  ✓ placeholders are highlighted and listed as still needed
+  ✓ Use as User Prompt replaces only the User Prompt
+  ✓ System Prompt is used as context but never copied or modified
+  ✓ an already good prompt is reported as such and left unchanged
+  ✓ a prompt without a task is explained as invalid, with no improved prompt
+  ✓ all interface text is English, also for Hindi, Gujarati and Hinglish prompts
+  ✓ the prompt language behaviour of the engine is unchanged
+  ✓ a prompt in an unsupported script shows an English reliability notice
+  ✓ prompt text is shown as text, never as HTML
+  ✓ help panel opens and closes
+  ✓ Reset clears both prompts and all results
+  ✓ every action button has an English tooltip
+  ✓ Analyze shows Prompt Validity (Valid / Invalid) separately from an unchanged Accuracy Score
+  ✓ Improve on an invalid prompt explains why and presents no invented improved prompt
+  ✓ Improve on a valid-but-weak prompt still produces an improved prompt
+  ✓ exactly three classifications, above both tabs, the same for Analyze and Improve
+  ✓ the page under test is Chrome's real toolbar popup
+  ✓ Manifest V3 loads as configured: no API permissions, website access to ChatGPT only (live score)
+  ✓ every script, stylesheet and image in the popup comes from the extension itself
+  ✓ the popup's security policy refuses any network request
+  ✓ the browser running these tests has no internet connection
+  ✓ the popup opens at its full 420px width and fits its content
+  ✓ the popup keeps its width and stays within Chrome's size limit in every state (heights: initial 381px, help open 600px, system prompt open 499px, analysis shown 600px, improved prompt shown 600px, long prompt 600px, Hindi prompt 600px)
+  ✓ long results scroll and every control stays reachable
+  ✓ on a small 800x600 screen the popup keeps its width and scrolls in a shorter window (height 498px)
+  ✓ a maximum-length worst-case prompt is handled in under 5 seconds (2.16s)
+  ✓ closing and reopening the popup works; it opens empty with the cursor in the User Prompt
+  ✓ Copy works with no clipboard permission in the manifest (Clipboard API) [clipboard-write permission state "prompt": Clipboard API copied]
+  ✓ Copy still works when the clipboard-write permission is denied [permission state "denied"; copied with the Clipboard API]
+  ✓ Copy falls back to execCommand when the Clipboard API is unavailable
+  ✓ when every copy method fails, a clear English message explains how to copy by hand
+  ✓ network log: no request outside the extension (6 requests logged)
+  ✓ no uncaught exceptions or console errors in extension pages
+  ✓ chrome://extensions reports no manifest errors, runtime errors or warnings (state ENABLED)
+-- popup page opened as a tab (/Users/khushipatel/Desktop/promptcraft/dist/promptcraft-1.0.0) --
+  ✓ initial state: inputs and buttons present, no results yet
+  ✓ static interface text is English
+  ✓ Analyze with an empty prompt shows a validation message
+  ✓ Improve with a whitespace-only prompt shows a validation message
+  ✓ System Prompt alone is rejected with an explanation
+  ✓ validation message clears when the user types
+  ✓ an over-long prompt is rejected with a message
+  ✓ word count updates while typing
+  ✓ Analyze shows the scoring engine result: score, band, 12 dimensions, strengths, weaknesses, suggestions
+  ✓ Analyze does not modify the inputs
+  ✓ a dimension expands to show its explanation and issues
+  ✓ Cmd/Ctrl+Enter runs Analyze
+  ✓ results are marked out of date when the prompt changes
+  ✓ Improve shows the improvement engine output next to the original
+  ✓ original and improved prompts are visually distinct
+  ✓ tabs switch between Analysis and Improved Prompt (mouse and keyboard)
+  ✓ Copy Improved Prompt copies exactly the improved prompt
+  ✓ placeholders are highlighted and listed as still needed
+  ✓ Use as User Prompt replaces only the User Prompt
+  ✓ System Prompt is used as context but never copied or modified
+  ✓ an already good prompt is reported as such and left unchanged
+  ✓ a prompt without a task is explained as invalid, with no improved prompt
+  ✓ all interface text is English, also for Hindi, Gujarati and Hinglish prompts
+  ✓ the prompt language behaviour of the engine is unchanged
+  ✓ a prompt in an unsupported script shows an English reliability notice
+  ✓ prompt text is shown as text, never as HTML
+  ✓ help panel opens and closes
+  ✓ Reset clears both prompts and all results
+  ✓ layout fits without horizontal scrolling at 420, 360 and 320 px
+  ✓ every action button has an English tooltip
+  ✓ Analyze shows Prompt Validity (Valid / Invalid) separately from an unchanged Accuracy Score
+  ✓ Improve on an invalid prompt explains why and presents no invented improved prompt
+  ✓ Improve on a valid-but-weak prompt still produces an improved prompt
+  ✓ exactly three classifications, above both tabs, the same for Analyze and Improve
+  ✓ network log: no request outside the extension (66 requests logged)
+  ✓ no uncaught exceptions or console errors in extension pages
+  ✓ chrome://extensions reports no manifest errors, runtime errors or warnings (state ENABLED)
+-- live score on a mock ChatGPT page (/Users/khushipatel/Desktop/promptcraft/dist/promptcraft-1.0.0) --
+  ✓ content script loads on chatgpt.com, isolated from the page, and shows nothing for an empty composer
+  ✓ typing a prompt shows the score and band beside the composer, without touching the composer
+  ✓ the score updates as typing continues
+  ✓ deleting words updates the score
+  ✓ clearing the composer hides the score
+  ✓ updates are debounced: a burst of keystrokes is scored once, after typing pauses
+  ✓ a detailed prompt shows the same score and band as direct analyzer and scorer calls
+  ✓ for English, Hindi, Gujarati and coding prompts the indicator equals the engine
+  ✓ a prompt over 20,000 characters shows "too long" instead of a score, without errors
+  ✓ sending with Enter and with the send button is unaffected, and the score hides after sending
+  ✓ the indicator is outside the app, cannot be read by the page, and only the score itself is clickable
+  ✓ navigating between conversations (links and Back) re-binds to the new composer, one indicator only
+  ✗ a second copy of the script never produces a second indicator
+      "indicator did not settle on the composer text"
+  ✓ the score sits just above the composer's top-right corner at 1280, 800 and 400 px wide
+  ✓ the logged-out composer (textarea name="prompt") works the same way
+  ✓ the indicator text is English only (number and band label), with no prompt or internal text
+  ✓ clicking the live score opens the results panel in the page for the message box text, changing nothing
+  ✓ for 7 prompts the panel shows exactly what the popup shows: score, band, 12 dimensions, strengths, weaknesses, suggestions, improvement
+  ✓ the panel shows Prompt Validity separately from the Accuracy Score, and no improved prompt for invalid input
+  ✓ the panel shows exactly three classifications, above both tabs
+  ✓ the classification stays that of the original prompt after Use Improved Prompt
+  ✓ the Improved Prompt view equals the Improver, with [placeholders] highlighted and "Still needed from you"
+  ✓ Copy Improved Prompt copies exactly the improved prompt
+  ✓ Use Improved Prompt replaces only the message box text, without sending it
+  ✓ closing (button or Escape) and reopening the panel works and leaves the message box alone
+  ✓ when the message box changes, the panel says so and Refresh updates the results
+  ✓ ChatGPT keeps working: sending and navigation are unaffected after using the panel
+  ✓ with the logged-out textarea composer, Use Improved Prompt also works; the panel fits a 400 px window
+  ✓ network: no request except the locally served fixture page (4 page loads served, 0 other requests)
+  ✓ no uncaught exceptions or console errors on the page
+  ✓ chrome://extensions reports no manifest errors, runtime errors or warnings (state ENABLED)
+
+119 browser tests, 118 passed, 1 failed
